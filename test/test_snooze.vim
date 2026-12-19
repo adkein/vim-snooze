@@ -213,7 +213,7 @@ endfunction
 function! Test_fold_levels() abort
   call s:fold_fixture()
   let levels = map(range(1, line('$')), 'snooze#fold_level(v:val)')
-  call assert_equal(['>1', '1', '1', '1', '1', '1', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0',
+  call assert_equal(['>1', '1', '1', '1', '1', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0',
         \ '>1', '1', '1', '1', '1', '1', '1', '1'], levels)
 endfunction
 
@@ -231,10 +231,11 @@ endfunction
 function! Test_fold_text() abort
   call s:fold_fixture()
   normal! zX
-  call assert_equal([1, 6], [foldclosed(1), foldclosedend(1)])
-  call assert_equal('2026-12-21 … 2026-12-22  ||  (2 days, 1 done)', foldtextresult(1))
+  call assert_equal([1, 5], [foldclosed(1), foldclosedend(1)])
+  call assert_equal(-1, foldclosed(6))
+  call assert_equal('2026-12-21 to 2026-12-22  ||  (2 days, 1 done)', foldtextresult(1))
   call assert_equal(-1, foldclosed(11))
-  call assert_equal('the distant past  2026-12-16 … 2026-12-17  (2 days, 2 done)', foldtextresult(17))
+  call assert_equal('the distant past  2026-12-16 to 2026-12-17  (2 days, 2 done)', foldtextresult(17))
 endfunction
 
 " Filetype and syntax

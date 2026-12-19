@@ -113,7 +113,7 @@ For example: >
 Folds close over:
 
 - runs of days with nothing open, shown as a date range with one bar per day:
-  `2026-12-14 … 2026-12-17  ||||  (4 days, 3 done)`
+  `2026-12-14 to 2026-12-17  ||||  (4 days, 3 done)`
 - "the distant past": every past day below your oldest open item.
 
 Today is never folded. Use the usual fold commands to open folds (|zo|, |zR|).

@@ -1,6 +1,5 @@
 " vim-snooze: a markdown todo list of day blocks, newest day at the top.
 " https://github.com/adkein/vim-snooze
-scriptencoding utf-8
 
 let s:header_pattern = '^##\s\+\(\d\{4}\)-\(\d\d\)-\(\d\d\)\>'
 let s:item_pattern = '^\* '
@@ -439,6 +438,17 @@ function! s:fold_info() abort
     let in_run = closed
   endfor
 
+  " A fold stops before its trailing blank lines, so the gap above the next day stays visible
+  for i in range(len(levels) - 1)
+    if levels[i] !=# '0' && levels[i + 1] !=# '1'
+      let j = i
+      while j > 0 && levels[j] ==# '1' && lines[j] =~# '^\s*$'
+        let levels[j] = '0'
+        let j -= 1
+      endwhile
+    endif
+  endfor
+
   let b:snooze_fold_cache = {'tick': b:changedtick, 'today': today, 'levels': levels, 'distant': distant}
   return b:snooze_fold_cache
 endfunction
@@ -457,7 +467,7 @@ function! snooze#fold_text() abort
   let n_days = len(dates)
   let summary = n_days . (n_days == 1 ? ' day' : ' days') . (n_done ? ', ' . n_done . ' done' : '')
   let span = n_days == 1 ? snooze#date_string(dates[0]) . ' ' . snooze#weekday(dates[0])
-        \ : snooze#date_string(dates[-1]) . ' … ' . snooze#date_string(dates[0])
+        \ : snooze#date_string(dates[-1]) . ' to ' . snooze#date_string(dates[0])
   if v:foldstart == s:fold_info().distant
     return 'the distant past  ' . span . '  (' . summary . ')'
   endif
