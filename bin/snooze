@@ -12,6 +12,7 @@ Usage:
   snooze --path    print the todo file's path
 
 The file is $SNOOZE_FILE, or ~/todo.md if that isn't set.
+It opens with $SNOOZE_VIM, e.g. "vim -u ~/dotfiles/vimrc", or plain vim.
 EOF
 }
 
@@ -29,4 +30,6 @@ fi
 
 # The file may not match g:snooze_filenames, so set the filetype and jump to today ourselves;
 # if it already was snooze, that jump happened when the file opened. The jump never edits the file.
-exec vim -c 'if &filetype !=# "snooze" | set filetype=snooze | call snooze#goto_today() | endif' -- "$file"
+# Shell aliases don't reach scripts, so SNOOZE_VIM says how you start Vim. Split on spaces.
+read -ra vim_command <<<"${SNOOZE_VIM:-vim}"
+exec "${vim_command[@]}" -c 'if &filetype !=# "snooze" | set filetype=snooze | call snooze#goto_today() | endif' -- "$file"

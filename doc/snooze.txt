@@ -46,8 +46,9 @@ in any file.
 
                                                               *snooze-command*
 The repository's `bin/snooze` shell command opens your todo file in Vim at
-today: `$SNOOZE_FILE`, or `~/todo.md` if that isn't set. Link it into a
-directory on your PATH to use it.
+today: `$SNOOZE_FILE`, or `~/todo.md` if that isn't set. It runs
+`$SNOOZE_VIM` (default `vim`), so set that if you start Vim with options,
+such as `vim -u ~/dotfiles/vimrc`. Link it into a directory on your PATH.
 
 ==============================================================================
 2. Mappings                                                  *snooze-mappings*

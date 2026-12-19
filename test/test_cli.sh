@@ -29,6 +29,7 @@ check "opens the file in vim, spaces and all" "$work/notes dir/tasks.md" "$(SNOO
 check "sets the snooze filetype" "1" "$(run | grep -c 'set filetype=snooze')"
 out=$(SNOOZE_FILE="$work/missing/todo.md" run 2>&1); status=$?
 check "missing folder is an error" "1:1" "$status:$(grep -c "doesn't exist" <<<"$out")"
+check "SNOOZE_VIM adds its arguments" "-u|/my/vimrc|-c" "$(SNOOZE_VIM="vim -u /my/vimrc" run | head -3 | paste -sd'|' -)"
 run --bogus >/dev/null 2>&1; status=$?
 check "unknown option exits 2" "2" "$status"
 

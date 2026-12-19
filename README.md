@@ -53,6 +53,12 @@ It opens `$SNOOZE_FILE`, or `~/todo.md` if that isn't set, so tell it where your
 export SNOOZE_FILE=~/notes/todo.md
 ```
 
+If you start Vim with options, through an alias for example, tell `snooze` too, since aliases don't reach scripts:
+
+```sh
+export SNOOZE_VIM="vim -u ~/dotfiles/vimrc"
+```
+
 `snooze --path` prints the path.
 
 Tested with Vim 9.1, and needs at least 8.2. It has no dependencies and calls no external programs. Neovim should work, but it isn't tested.
