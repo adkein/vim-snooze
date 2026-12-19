@@ -234,6 +234,38 @@ function! s:edit(name, ...) abort
   normal! zv
 endfunction
 
+" Gives plain `* item` lines the default priority, so items typed where `^ ~ v` are awkward
+" (a phone) need only the bullet. Returns the headings of the days it changed.
+function! s:fill_priorities() abort
+  let n = get(g:, 'snooze_default_priority', 1)
+  if n < 1 || n > len(s:glyphs)
+    return []
+  endif
+  let changed = {}
+  let lnum = 1
+  for line in getline(1, '$')
+    if line =~# '^\* \S' && line !~# '^\* [\^~v.x] '
+      call setline(lnum, '* ' . s:glyphs[n - 1] . ' ' . line[2:])
+      let changed[s:heading_above(lnum)] = 1
+    endif
+    let lnum += 1
+  endfor
+  return map(keys(changed), 'str2nr(v:val)')
+endfunction
+
+function! s:fill_and_sort() abort
+  for heading in s:fill_priorities()
+    if heading > 0
+      call s:sort_day(heading)
+    endif
+  endfor
+endfunction
+
+" Runs before each save
+function! snooze#fill_priorities() abort
+  call s:edit('fill_and_sort')
+endfunction
+
 function! s:warn(message) abort
   echohl WarningMsg
   echomsg 'snooze: ' . a:message
@@ -248,6 +280,8 @@ function! snooze#move(first, last, delta) abort
 endfunction
 
 function! s:move(first, last, delta) abort
+  " Only fills: re-sorting days now could shift the lines being moved
+  call s:fill_priorities()
   let heading = s:heading_above(a:first)
   if heading == 0 || heading == a:first
     return s:warn('put the cursor on an item under a day heading')

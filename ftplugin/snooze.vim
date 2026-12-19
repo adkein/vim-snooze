@@ -40,5 +40,11 @@ if get(g:, 'snooze_open_at_today', 1)
   let s:undo .= ' | silent! autocmd! snooze_open_at_today * <buffer>'
 endif
 
+augroup snooze_default_priority
+  autocmd! * <buffer>
+  autocmd BufWritePre <buffer> call snooze#fill_priorities()
+augroup END
+let s:undo .= ' | silent! autocmd! snooze_default_priority * <buffer>'
+
 let b:undo_ftplugin = (exists('b:undo_ftplugin') && b:undo_ftplugin !=# '' ? b:undo_ftplugin . ' | ' : '') . s:undo
 unlet s:undo

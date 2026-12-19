@@ -9,6 +9,12 @@ function! s:buffer(lines) abort
   set filetype=snooze
 endfunction
 
+" Names the buffer first, as real files are: BufWritePre doesn't reach a nameless buffer written with :write {file}
+function! s:save() abort
+  execute 'silent file ' . fnameescape(tempname() . '.md')
+  silent write
+endfunction
+
 function! s:lines() abort
   return getline(1, '$')
 endfunction
@@ -130,6 +136,31 @@ function! Test_priority_on_plain_items_and_done() abort
   call assert_equal(['* ^ a', '* ~ plain'], getline(3, 4))
   4SnoozePriority 4
   call assert_equal(['* ^ a', '* . plain'], getline(3, 4))
+endfunction
+
+function! Test_saving_gives_plain_items_the_default_priority() abort
+  call s:buffer(['## 2026-12-20 Sun', '', '* v later', '* typed on the phone', '', '## 2026-12-19 Sat', '', '* ~ b', '* also new', '* . done', ''])
+  call s:save()
+  call assert_equal(['## 2026-12-20 Sun', '', '* ^ typed on the phone', '* v later', '',
+        \ '## 2026-12-19 Sat', '', '* ^ also new', '* ~ b', '* . done', ''], s:lines())
+endfunction
+
+function! Test_default_priority_option() abort
+  let g:snooze_default_priority = 3
+  call s:buffer(['## 2026-12-19 Sat', '', '* new', '* ^ a', ''])
+  call s:save()
+  call assert_equal(['* ^ a', '* v new'], getline(3, 4))
+  let g:snooze_default_priority = 0
+  call s:buffer(['## 2026-12-19 Sat', '', '* new', ''])
+  call s:save()
+  call assert_equal('* new', getline(3))
+  unlet g:snooze_default_priority
+endfunction
+
+function! Test_snoozing_a_plain_item_gives_it_the_default_priority() abort
+  call s:buffer(['## 2026-12-19 Sat', '', '* v stays', '* plain', ''])
+  4Snooze
+  call assert_equal(['## 2026-12-20 Sun', '', '* ^ plain', '', '## 2026-12-19 Sat', '', '* v stays', ''], s:lines())
 endfunction
 
 function! Test_sort_keeps_notes_and_runs_apart() abort

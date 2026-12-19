@@ -36,8 +36,10 @@ The character after `* ` is the item's priority:
     `.`  4  done
     `x`  5  dropped
 
-`^`, `~` and `v` are open; `.` and `x` are finished. Items without one
-(`* plain`) count as open and sort after `v`. Other lines, such as notes,
+`^`, `~` and `v` are open; `.` and `x` are finished. An item typed with just
+the bullet, `* plain`, gets the default priority (`^`) when you save in Vim
+or snooze it, so on a phone you only need to type `* `. See
+|g:snooze_default_priority|. Other lines, such as notes,
 stay where they are; only consecutive item lines are sorted.
 
 Files named `todo.md` or `*.todo.md` get the "snooze" filetype, which builds
@@ -129,6 +131,11 @@ that for you.
 
 *g:snooze_no_mappings*
     Set to 1 to skip the default mappings. Default: 0
+
+*g:snooze_default_priority*
+    The priority (1-5) that plain `* item` lines get when the file is saved.
+    0 leaves them alone; they then count as open and sort after `v`.
+    Default: 1
 
 *g:snooze_open_at_today*
     Set to 0 to stop jumping to today when a snooze file opens. Default: 1

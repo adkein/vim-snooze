@@ -18,6 +18,7 @@ A todo list for Vim kept as plain markdown, one heading per day. Anything you do
 
 - **Newest day at the top.** Today sits near the top of the file and the past scrolls away below.
 - **Priorities** are the character after `* `: `^` urgent, `~` soon, `v` whenever, `.` done, `x` dropped. They're drawn as colored squares, and each day keeps its items sorted by them.
+- **Quick entry:** type just `* new item`, on your phone for example, and it becomes `* ^ new item` the next time you save in Vim.
 - **Snooze** an item (or a selection) to tomorrow with `\s`, or `3\s` for three days from now. The day is created if it doesn't exist yet. `\u` pulls an item back a day. Both repeat with `.`.
 - **Folding** hides what you don't need: runs of days with nothing open collapse to a single line with a bar per day, and everything older than your oldest open item collapses into "the distant past".
 - **It's just markdown,** so the file reads fine anywhere, and diffs and syncs like any text file.
