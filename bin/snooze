@@ -1,0 +1,32 @@
+#!/bin/bash
+# snooze: open your vim-snooze todo file in Vim, at today.
+# https://github.com/adkein/vim-snooze
+set -euo pipefail
+
+file=${SNOOZE_FILE:-$HOME/todo.md}
+
+usage() {
+  cat <<'EOF'
+Usage:
+  snooze           open your todo file in Vim, at today
+  snooze --path    print the todo file's path
+
+The file is $SNOOZE_FILE, or ~/todo.md if that isn't set.
+EOF
+}
+
+case "${1:-}" in
+  "") ;;
+  --path) echo "$file"; exit 0 ;;
+  -h | --help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+if [[ ! -d $(dirname "$file") ]]; then
+  echo "snooze: $(dirname "$file") doesn't exist; set SNOOZE_FILE to your todo file" >&2
+  exit 1
+fi
+
+# The file may not match g:snooze_filenames, so set the filetype, which jumps to today
+# on its own; if it already was snooze, that jump happened when the file opened.
+exec vim -c 'if &filetype !=# "snooze" | set filetype=snooze | silent! SnoozeToday | endif' -- "$file"

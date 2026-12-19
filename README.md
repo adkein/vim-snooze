@@ -39,6 +39,22 @@ vim -u NONE -c 'helptags ~/.vim/pack/plugins/start/vim-snooze/doc' -c q
 
 Then open a file named `todo.md` or `something.todo.md`. To use other names, see `:help g:snooze_filenames`.
 
+### The `snooze` command
+
+`bin/snooze` opens your todo file in Vim, at today, from anywhere. Put it on your PATH, for example:
+
+```sh
+ln -s ~/.vim/pack/plugins/start/vim-snooze/bin/snooze ~/.local/bin/
+```
+
+It opens `$SNOOZE_FILE`, or `~/todo.md` if that isn't set, so tell it where your list lives in your shell's startup file:
+
+```sh
+export SNOOZE_FILE=~/notes/todo.md
+```
+
+`snooze --path` prints the path.
+
 Tested with Vim 9.1, and needs at least 8.2. It has no dependencies and calls no external programs. Neovim should work, but it isn't tested.
 
 ## Use

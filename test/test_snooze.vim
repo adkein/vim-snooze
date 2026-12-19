@@ -150,6 +150,14 @@ function! Test_today_jumps_to_today_or_the_day_before() abort
   call assert_equal(3, line('.'))
 endfunction
 
+function! Test_commands_can_be_chained_with_a_bar() abort
+  call s:buffer(['## 2026-12-21 Mon', '', '## 2026-12-19 Sat', ''])
+  let g:chained = 0
+  SnoozeToday | let g:chained = 1
+  call assert_equal([3, 1], [line('.'), g:chained])
+  unlet g:chained
+endfunction
+
 function! Test_add_days_above_the_newest_day() abort
   call s:buffer(['## 2026-12-19 Sat', '', '* v a', ''])
   SnoozeAddDays 2

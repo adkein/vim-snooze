@@ -44,6 +44,11 @@ Files named `todo.md` or `*.todo.md` get the "snooze" filetype, which builds
 on markdown. See |g:snooze_filenames|, or put `<!-- vim: set ft=snooze: -->`
 in any file.
 
+                                                              *snooze-command*
+The repository's `bin/snooze` shell command opens your todo file in Vim at
+today: `$SNOOZE_FILE`, or `~/todo.md` if that isn't set. Link it into a
+directory on your PATH to use it.
+
 ==============================================================================
 2. Mappings                                                  *snooze-mappings*
 

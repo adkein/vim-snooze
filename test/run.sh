@@ -1,5 +1,6 @@
 #!/bin/bash
-# Runs the tests in headless Vim with no user config. Exits non-zero if any fail.
+# Runs the Vim tests in headless Vim with no user config, then the shell command's tests.
+# Exits non-zero if any fail.
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -14,4 +15,6 @@ vim -Nu NONE -i NONE -n -es \
 status=$?
 
 cat "$results"
+echo
+"$root/test/test_cli.sh" || status=1
 exit $status

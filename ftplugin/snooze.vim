@@ -6,13 +6,13 @@ let b:did_ftplugin = 1
 
 setlocal foldmethod=expr foldexpr=snooze#fold_level(v:lnum) foldtext=snooze#fold_text() foldlevel=0
 
-command! -buffer -range -nargs=? Snooze call snooze#move(<line1>, <line2>, <q-args> ==# '' ? 1 : str2nr(<q-args>))
-command! -buffer -range -nargs=? Unsnooze call snooze#move(<line1>, <line2>, -(<q-args> ==# '' ? 1 : str2nr(<q-args>)))
-command! -buffer -range -nargs=1 SnoozePriority call snooze#set_priority(<line1>, <line2>, str2nr(<q-args>))
-command! -buffer SnoozeSort call snooze#sort(line('.'))
-command! -buffer SnoozeToday call snooze#goto_today()
-command! -buffer -nargs=? SnoozeAddDays call snooze#add_days(<q-args> ==# '' ? 1 : str2nr(<q-args>))
-command! -buffer SnoozeClean call snooze#clean()
+command! -buffer -bar -range -nargs=? Snooze call snooze#move(<line1>, <line2>, <q-args> ==# '' ? 1 : str2nr(<q-args>))
+command! -buffer -bar -range -nargs=? Unsnooze call snooze#move(<line1>, <line2>, -(<q-args> ==# '' ? 1 : str2nr(<q-args>)))
+command! -buffer -bar -range -nargs=1 SnoozePriority call snooze#set_priority(<line1>, <line2>, str2nr(<q-args>))
+command! -buffer -bar SnoozeSort call snooze#sort(line('.'))
+command! -buffer -bar SnoozeToday call snooze#goto_today()
+command! -buffer -bar -nargs=? SnoozeAddDays call snooze#add_days(<q-args> ==# '' ? 1 : str2nr(<q-args>))
+command! -buffer -bar SnoozeClean call snooze#clean()
 
 let s:undo = 'setlocal foldmethod< foldexpr< foldtext< foldlevel<'
       \ . ' | delcommand Snooze | delcommand Unsnooze | delcommand SnoozePriority'
