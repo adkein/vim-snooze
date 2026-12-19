@@ -27,6 +27,6 @@ if [[ ! -d $(dirname "$file") ]]; then
   exit 1
 fi
 
-# The file may not match g:snooze_filenames, so set the filetype, which jumps to today
-# on its own; if it already was snooze, that jump happened when the file opened.
-exec vim -c 'if &filetype !=# "snooze" | set filetype=snooze | silent! SnoozeToday | endif' -- "$file"
+# The file may not match g:snooze_filenames, so set the filetype and jump to today ourselves;
+# if it already was snooze, that jump happened when the file opened. The jump never edits the file.
+exec vim -c 'if &filetype !=# "snooze" | set filetype=snooze | call snooze#goto_today() | endif' -- "$file"

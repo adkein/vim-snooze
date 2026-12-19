@@ -10,7 +10,7 @@ command! -buffer -bar -range -nargs=? Snooze call snooze#move(<line1>, <line2>, 
 command! -buffer -bar -range -nargs=? Unsnooze call snooze#move(<line1>, <line2>, -(<q-args> ==# '' ? 1 : str2nr(<q-args>)))
 command! -buffer -bar -range -nargs=1 SnoozePriority call snooze#set_priority(<line1>, <line2>, str2nr(<q-args>))
 command! -buffer -bar SnoozeSort call snooze#sort(line('.'))
-command! -buffer -bar SnoozeToday call snooze#goto_today()
+command! -buffer -bar SnoozeToday call snooze#today_heading()
 command! -buffer -bar -nargs=? SnoozeAddDays call snooze#add_days(<q-args> ==# '' ? 1 : str2nr(<q-args>))
 command! -buffer -bar SnoozeClean call snooze#clean()
 
@@ -35,7 +35,7 @@ if get(g:, 'snooze_open_at_today', 1)
   augroup snooze_open_at_today
     autocmd! * <buffer>
     " BufWinEnter runs after the jump to the last cursor position, so this one wins
-    autocmd BufWinEnter <buffer> ++once SnoozeToday
+    autocmd BufWinEnter <buffer> ++once call snooze#goto_today()
   augroup END
   let s:undo .= ' | silent! autocmd! snooze_open_at_today * <buffer>'
 endif

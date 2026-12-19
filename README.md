@@ -66,7 +66,7 @@ The mappings are local to snooze files. `\` is the default `<LocalLeader>`.
 | `\s` | Snooze the item or selection to the next day (`3\s`: three days) |
 | `\u` | Move it back a day |
 | `\1` – `\5` | Set the priority (`^ ~ v . x`) and re-sort the day |
-| `\t` | Jump to today |
+| `\t` | Jump to today, adding its heading if it's missing |
 | `\a` | Add a day at the top |
 
 The commands behind them, plus `:SnoozeSort` and `:SnoozeClean`, are in `:help snooze`. All the mappings can be remapped, and the colors overridden.

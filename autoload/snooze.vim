@@ -349,7 +349,19 @@ function! s:clean() abort
   endfor
 endfunction
 
-" Jumps to today's heading, or the nearest earlier day if today has none
+" Adds today's heading if it's missing, in date order, and jumps to it
+function! snooze#today_heading() abort
+  call s:edit('ensure_today')
+endfunction
+
+function! s:ensure_today() abort
+  let heading = s:ensure_day(snooze#today())
+  call s:tidy_day(heading)
+  call cursor(heading, 1)
+endfunction
+
+" Jumps to today's heading, or the nearest earlier day if today has none. Never edits,
+" so opening the file doesn't change it.
 function! snooze#goto_today() abort
   let days = s:days_in_buffer()
   if empty(days)

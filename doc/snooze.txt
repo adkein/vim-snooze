@@ -59,7 +59,7 @@ line, or on the selected lines in Visual mode, and repeats with |.|.
                        days. The day is created if it's missing.
     <LocalLeader>u     Unsnooze: move to the previous day.
     <LocalLeader>1-5   Set the priority and re-sort the day.
-    <LocalLeader>t     Jump to today.
+    <LocalLeader>t     Jump to today, adding its heading if it's missing.
     <LocalLeader>a     Add a day above the newest one ([count] days).
 
 |<LocalLeader>| is a backslash unless you set |maplocalleader|.
@@ -95,7 +95,9 @@ For example: >
     priority keep their order.
 
 :SnoozeToday                                                     *:SnoozeToday*
-    Jump to today's heading, or to the nearest earlier day.
+    Jump to today's heading, adding it in date order if it's missing.
+    Opening a snooze file also jumps to today (see |g:snooze_open_at_today|),
+    but only to the nearest day already there: opening never edits the file.
 
 :SnoozeAddDays [N]                                             *:SnoozeAddDays*
     Add N days above the newest day (default 1). In a file with no days,

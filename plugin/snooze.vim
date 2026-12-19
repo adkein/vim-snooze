@@ -17,5 +17,5 @@ for s:n in range(1, 5)
 endfor
 unlet s:n
 
-nnoremap <silent> <Plug>(snooze-today) :<C-u>call snooze#goto_today()<CR>
+nnoremap <silent> <Plug>(snooze-today) :<C-u>call snooze#today_heading()<CR>
 nnoremap <silent> <Plug>(snooze-add-day) :<C-u>call snooze#add_days(v:count1)<CR>

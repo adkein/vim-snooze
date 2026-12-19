@@ -141,13 +141,33 @@ endfunction
 
 " Days
 
-function! Test_today_jumps_to_today_or_the_day_before() abort
+function! Test_today_adds_its_heading_in_date_order() abort
   call s:buffer(['## 2026-12-21 Mon', '', '* v x', '', '## 2026-12-18 Fri', '', '* v y', ''])
   SnoozeToday
+  call assert_equal(['## 2026-12-21 Mon', '', '* v x', '', '## 2026-12-19 Sat', '', '## 2026-12-18 Fri', '', '* v y', ''], s:lines())
   call assert_equal(5, line('.'))
-  call s:buffer(['## 2026-12-21 Mon', '', '## 2026-12-19 Sat', '', '## 2026-12-18 Fri', ''])
+endfunction
+
+function! Test_today_jumps_when_its_heading_exists() abort
+  let lines = ['## 2026-12-21 Mon', '', '## 2026-12-19 Sat', '', '* v a', '', '## 2026-12-18 Fri', '']
+  call s:buffer(lines)
   SnoozeToday
+  call assert_equal([3, lines], [line('.'), s:lines()])
+endfunction
+
+function! Test_today_after_notes_with_no_days() abort
+  call s:buffer(['a note'])
+  SnoozeToday
+  call assert_equal(['a note', '', '## 2026-12-19 Sat', ''], s:lines())
   call assert_equal(3, line('.'))
+endfunction
+
+function! Test_opening_jumps_to_the_nearest_day_without_editing() abort
+  let lines = ['## 2026-12-21 Mon', '', '* v x', '', '## 2026-12-18 Fri', '', '* v y', '']
+  call s:buffer(lines)
+  let tick = b:changedtick
+  call snooze#goto_today()
+  call assert_equal([5, lines, tick], [line('.'), s:lines(), b:changedtick])
 endfunction
 
 function! Test_commands_can_be_chained_with_a_bar() abort
