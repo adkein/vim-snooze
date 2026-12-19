@@ -286,7 +286,7 @@ function! Test_syntax() abort
   call s:buffer(['## 2026-12-20 Sun', '', '* ^ a', '* . done', '', '## 2026-12-19 Sat', ''])
   let Name = {lnum, col -> synIDattr(synID(lnum, col, 1), 'name')}
   call assert_equal('snoozeDay', Name(1, 1))
-  call assert_equal('snoozePriority1', Name(3, 3))
+  call assert_equal(['snoozePriority1', 'snoozePriority1', 'snoozePriority1'], [Name(3, 1), Name(3, 2), Name(3, 3)])
   call assert_equal('snoozePriority4', Name(4, 3))
   call assert_equal('snoozeDoneText', Name(4, 5))
   call assert_equal('snoozeToday', Name(6, 1))

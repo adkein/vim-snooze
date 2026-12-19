@@ -143,8 +143,8 @@ that for you.
 ==============================================================================
 6. Highlighting                                          *snooze-highlighting*
 
-Priorities draw as colored squares. Override any of these groups in your
-vimrc or colorscheme:
+Each item's `* ^` draws as one colored square. Override any of these groups
+in your vimrc or colorscheme:
 
     snoozePriority1 .. snoozePriority5    the priority characters
     snoozeDoneText                        text of done and dropped items

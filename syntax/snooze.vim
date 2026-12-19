@@ -8,15 +8,17 @@ unlet! b:current_syntax
 syntax match snoozeDay /^##\s\+\d\{4}-\d\d-\d\d\>.*$/
 execute 'syntax match snoozeToday /^##\s\+' . snooze#date_string(snooze#today()) . '\>.*$/'
 
-" Lookbehinds, because markdown's list marker already claims the `*` at the start of the line
-syntax match snoozePriority1 /\%(^\* \)\@<=\^\ze /
-syntax match snoozePriority2 /\%(^\* \)\@<=\~\ze /
-syntax match snoozePriority3 /\%(^\* \)\@<=v\ze /
-syntax match snoozePriority4 /\%(^\* \)\@<=\.\ze /
-syntax match snoozePriority5 /\%(^\* \)\@<=x\ze /
+" The bullet, space and priority together draw as one square, three characters wide.
+" Defined after markdown's, so these win over its list marker at the start of the line.
+syntax match snoozePriority1 /^\* \^\ze /
+syntax match snoozePriority2 /^\* \~\ze /
+syntax match snoozePriority3 /^\* v\ze /
+syntax match snoozePriority4 /^\* \.\ze /
+syntax match snoozePriority5 /^\* x\ze /
+" A lookbehind, so it starts after the square rather than competing with it
 syntax match snoozeDoneText /\%(^\* [.x] \)\@<=.*$/
 
-" Priorities draw as colored squares, as fg and bg match; override these in your vimrc
+" fg and bg match, so the text disappears into a colored square; override these in your vimrc
 highlight default snoozePriority1 ctermfg=131 ctermbg=131 guifg=#af5f5f guibg=#af5f5f
 highlight default snoozePriority2 ctermfg=172 ctermbg=172 guifg=#d78700 guibg=#d78700
 highlight default snoozePriority3 ctermfg=186 ctermbg=186 guifg=#d7d787 guibg=#d7d787
