@@ -1,0 +1,142 @@
+*snooze.txt*  A markdown todo list of days, where unfinished items snooze forward
+
+==============================================================================
+CONTENTS                                                     *snooze-contents*
+
+    1. The file ........................ |snooze-file|
+    2. Mappings ........................ |snooze-mappings|
+    3. Commands ........................ |snooze-commands|
+    4. Folding ......................... |snooze-folding|
+    5. Options ......................... |snooze-options|
+    6. Highlighting .................... |snooze-highlighting|
+
+==============================================================================
+1. The file                                                      *snooze-file*
+
+A snooze file is markdown: one heading per day, the newest day at the top,
+and one item per line under each day: >
+
+    ## 2026-12-21 Mon
+
+    * ^ Renew passport
+
+    ## 2026-12-19 Sat
+
+    * ^ Call the bank
+    * ~ Draft the newsletter
+    * v Tidy the garage
+    * . Pay rent
+    * x Return the library book
+<
+The character after `* ` is the item's priority:
+
+    `^`  1  urgent
+    `~`  2  soon
+    `v`  3  whenever
+    `.`  4  done
+    `x`  5  dropped
+
+`^`, `~` and `v` are open; `.` and `x` are finished. Items without one
+(`* plain`) count as open and sort after `v`. Other lines, such as notes,
+stay where they are; only consecutive item lines are sorted.
+
+Files named `todo.md` or `*.todo.md` get the "snooze" filetype, which builds
+on markdown. See |g:snooze_filenames|, or put `<!-- vim: set ft=snooze: -->`
+in any file.
+
+==============================================================================
+2. Mappings                                                  *snooze-mappings*
+
+The default mappings are local to snooze buffers. Each works on the current
+line, or on the selected lines in Visual mode, and repeats with |.|.
+
+    <LocalLeader>s     Snooze: move to the next day. A count moves that many
+                       days. The day is created if it's missing.
+    <LocalLeader>u     Unsnooze: move to the previous day.
+    <LocalLeader>1-5   Set the priority and re-sort the day.
+    <LocalLeader>t     Jump to today.
+    <LocalLeader>a     Add a day above the newest one ([count] days).
+
+|<LocalLeader>| is a backslash unless you set |maplocalleader|.
+
+To choose your own keys, set |g:snooze_no_mappings| and map these:
+>
+    <Plug>(snooze)               n, x
+    <Plug>(unsnooze)             n, x
+    <Plug>(snooze-priority-1)    n, x   (through -5)
+    <Plug>(snooze-today)         n
+    <Plug>(snooze-add-day)       n
+<
+For example: >
+    let g:snooze_no_mappings = 1
+    autocmd FileType snooze nmap <buffer> zs <Plug>(snooze)
+<
+==============================================================================
+3. Commands                                                  *snooze-commands*
+
+:[range]Snooze [N]                                                   *:Snooze*
+    Move the items in [range] N days later (default 1), creating the day if
+    it's missing, and re-sort it. Blank future days left at the top of the
+    file are removed.
+
+:[range]Unsnooze [N]                                               *:Unsnooze*
+    Move the items N days earlier.
+
+:[range]SnoozePriority {1-5}                                  *:SnoozePriority*
+    Set the priority of the items in [range] and re-sort their days.
+
+:SnoozeSort                                                       *:SnoozeSort*
+    Sort the items of the day under the cursor by priority. Items of equal
+    priority keep their order.
+
+:SnoozeToday                                                     *:SnoozeToday*
+    Jump to today's heading, or to the nearest earlier day.
+
+:SnoozeAddDays [N]                                             *:SnoozeAddDays*
+    Add N days above the newest day (default 1). In a file with no days,
+    start with today.
+
+:SnoozeClean                                                     *:SnoozeClean*
+    Delete every day with nothing under it, except today.
+
+==============================================================================
+4. Folding                                                    *snooze-folding*
+
+Folds close over:
+
+- runs of days with nothing open, shown as a date range with one bar per day:
+  `2026-12-14 … 2026-12-17  ||||  (4 days, 3 done)`
+- "the distant past": every past day below your oldest open item.
+
+Today is never folded. Use the usual fold commands to open folds (|zo|, |zR|).
+After editing by hand, |zx| recomputes the folds; the plugin's own commands do
+that for you.
+
+==============================================================================
+5. Options                                                    *snooze-options*
+
+*g:snooze_filenames*
+    File patterns that get the snooze filetype. Set it before plugins load.
+    Default: `['todo.md', '*.todo.md']`
+
+*g:snooze_no_mappings*
+    Set to 1 to skip the default mappings. Default: 0
+
+*g:snooze_open_at_today*
+    Set to 0 to stop jumping to today when a snooze file opens. Default: 1
+
+==============================================================================
+6. Highlighting                                          *snooze-highlighting*
+
+Priorities draw as colored squares. Override any of these groups in your
+vimrc or colorscheme:
+
+    snoozePriority1 .. snoozePriority5    the priority characters
+    snoozeDoneText                        text of done and dropped items
+    snoozeDay                             day headings
+    snoozeToday                           today's heading
+
+For example, to show the characters themselves: >
+    highlight snoozePriority1 ctermfg=red ctermbg=NONE guifg=red guibg=NONE
+<
+ vim:tw=78:ts=8:ft=help:norl:
