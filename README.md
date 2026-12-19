@@ -78,6 +78,33 @@ The mappings are local to snooze files. `\` is the default `<LocalLeader>`.
 
 The commands behind them, plus `:SnoozeSort` and `:SnoozeClean`, are in `:help snooze`. All the mappings can be remapped, and the colors overridden.
 
+## Use it from your phone
+
+The list is a plain markdown file, so any app that syncs files can show it on your phone. A free way to do it on an iPhone and a Mac is [Obsidian](https://obsidian.md) with iCloud Drive. The phone and Vim then edit the same file, and nothing converts it in between.
+
+1. **On the iPhone,** install Obsidian, create a new vault, and turn on **Store in iCloud** before creating it. Create the vault from the phone: Obsidian on iOS only opens vaults in its own iCloud folder.
+2. **On the Mac,** the vault appears under
+   `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/<vault name>/`.
+   Point `snooze` at a `todo.md` there:
+
+   ```sh
+   export SNOOZE_FILE="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes/todo.md"
+   ```
+
+3. **Keep the file on the Mac:** in Finder, right-click iCloud Drive's **Obsidian** folder and choose **Keep Downloaded**, so macOS never swaps the file for a placeholder.
+4. **If your terminal gets "Operation not permitted"** on that folder, macOS is protecting iCloud Drive. Give your terminal app access under System Settings → Privacy & Security → Full Disk Access (or Files and Folders → iCloud Drive), then quit and reopen the terminal. If it was updated since you granted access, turn the switch off and on again.
+5. **Optional Vim settings** that help with a synced file, in `~/.vim/after/ftplugin/snooze.vim`:
+
+   ```vim
+   " no swap file syncing alongside the list, reload changes made on the phone,
+   " and save in place so iCloud sees an edit rather than a new file
+   setlocal noswapfile autoread backupcopy=yes
+   ```
+
+On the phone, add items as `* buy milk`. Typing `^ ~ v` is fiddly on a phone keyboard, and plain items get the default priority (`^`) the next time you save in Vim. Snoozing works by moving the line under another day's heading.
+
+If the phone doesn't show an edit made on the Mac, close Obsidian fully (swipe it away in the app switcher) and reopen it. Opening the file in the Files app also makes iCloud fetch the latest version. Avoid having unsaved edits to the list in two places at once: whichever saves last wins.
+
 ## Tests
 
 ```sh
